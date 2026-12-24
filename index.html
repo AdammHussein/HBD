@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffe3a3">
+<title>For Biba</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C4 19 3 13 3 10a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 3-1 9-13 18z' fill='%23d6455d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --butter:#ffe3a3; --sky:#bfe4ee; --blush:#ffcdd0; --sage:#cfe3c0; --cream:#fff6e4;
+  --berry:#d6455d; --berry-dark:#a92c43; --cocoa:#5b3423; --paper:#fffdf7;
+  --out:cubic-bezier(.22,1,.36,1); --pop:cubic-bezier(.34,1.5,.64,1);
+  --ui:"Baloo Bhaijaan 2",system-ui,sans-serif; --hand:"Gaegu","Baloo Bhaijaan 2",cursive;
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{font-family:var(--ui);color:var(--cocoa);background:var(--butter);transition:background-color .7s;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--cocoa);outline-offset:4px;border-radius:12px}
+h1,h2{line-height:1.05;font-weight:800;text-wrap:balance;outline:none}
+h1{font-size:clamp(2.6rem,11vw,4.6rem)}
+h2{font-size:clamp(2rem,8vw,3.2rem)}
+p{text-wrap:pretty}
+.sub{font-size:1.2rem;font-weight:500;line-height:1.4;max-width:26em}
+.btn{background:var(--berry);color:#fff;font-weight:700;font-size:1.2rem;line-height:1;padding:19px 30px 16px;border-radius:999px;box-shadow:0 5px 0 var(--berry-dark);transition:transform .14s var(--out),box-shadow .14s var(--out)}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--berry-dark)}
+#mute{position:absolute;z-index:30;top:max(12px,env(safe-area-inset-top));right:12px;width:46px;height:46px;border-radius:50%;background:var(--paper);display:grid;place-items:center}
+#mute svg{width:24px}
+#mute[aria-pressed=true] .wave{display:none}
+#mute:not([aria-pressed=true]) .slash{display:none}
+
+.scene{min-height:100svh;padding:64px 20px 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;animation:in .6s var(--out) both}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.rise{animation:in .6s var(--out) both}
+
+/* teddy */
+.bear{display:block;overflow:visible;width:100%}
+.bear .arm,.bear .head,.bear .lid{transform-box:view-box}
+.bear .head{transform-origin:100px 115px;animation:tilt 4.5s ease-in-out infinite}
+.bear .lid{transform-origin:100px 70px;animation:blink 4.2s infinite}
+.bear .wave{transform-origin:146px 132px;animation:wave 1.1s ease-in-out infinite alternate}
+@keyframes tilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes wave{from{transform:rotate(-6deg)}to{transform:rotate(22deg)}}
+.dance{animation:dance .9s ease-in-out infinite alternate;transform-origin:50% 100%}
+.dance.b{animation-delay:-.9s}
+@keyframes dance{from{transform:rotate(-6deg)}to{transform:rotate(6deg) translateY(-6px)}}
+.hug{display:block;padding:0;transition:transform .16s var(--out)}
+.hug:active{transform:scale(.93)}
+
+/* gift */
+#giftBtn{position:relative;width:min(270px,68vw);aspect-ratio:1;padding:0;margin-top:70px}
+#giftBtn svg.box{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#giftBtn .pop{position:absolute;left:17%;width:66%;bottom:38%;clip-path:inset(-60% -40% 0 -40%);overflow:hidden;padding-top:80%;margin-top:-80%}
+#giftBtn .pop>div{transform:translateY(105%);transition:transform .8s var(--pop) .15s}
+#giftBtn.open .pop>div{transform:none}
+#giftBtn .shake{position:absolute;inset:0;animation:shake 2.6s ease-in-out infinite;transform-origin:50% 100%}
+#giftBtn.open .shake{animation:none}
+@keyframes shake{0%,60%,100%{transform:rotate(0)}68%,84%{transform:rotate(-3deg)}76%,92%{transform:rotate(3deg)}}
+.giftlid{transition:transform .8s var(--out),opacity .4s .35s;transform-box:fill-box;transform-origin:100% 100%}
+#giftBtn.open .giftlid{transform:translate(70px,-150px) rotate(50deg);opacity:0}
+
+/* game */
+#game{padding:0;height:100svh;min-height:480px;justify-content:flex-start;overflow:hidden;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;gap:0}
+.hills{position:absolute;inset:auto 0 0;width:100%;height:30%}
+.cloud{overflow:visible;position:absolute;width:150px;fill:#fff;opacity:.85;animation:drift 38s linear infinite}
+@keyframes drift{from{transform:translateX(-40vw)}to{transform:translateX(110vw)}}
+.hud{position:relative;z-index:5;margin-top:max(14px,env(safe-area-inset-top));width:min(320px,calc(100% - 140px));font-weight:700}
+.track{height:18px;border-radius:9px;background:#fff;overflow:hidden;margin-top:4px}
+.track i{display:block;height:100%;background:var(--berry);border-radius:9px;transform-origin:0 50%;transform:scaleX(0);transition:transform .35s var(--out)}
+#hint{position:relative;z-index:4;margin-top:16vh;padding:0 24px;font-size:1.25rem;font-weight:700;transition:opacity .4s;pointer-events:none}
+#field{position:absolute;inset:0}
+.item{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;will-change:transform}
+.item svg{width:100%;height:100%;overflow:visible}
+#player{position:absolute;left:0;bottom:22px;width:124px;margin-left:-62px;will-change:transform;z-index:3}
+#player.yum>div{animation:yum .3s var(--out)}
+@keyframes yum{40%{transform:scale(1.08,.93)}}
+.plus{position:absolute;width:20px;pointer-events:none;z-index:20}
+#note{position:absolute;inset:0;z-index:12;display:grid;place-items:center;padding:24px;background:rgba(91,52,35,.35);touch-action:auto}
+.card{background:var(--paper);border-radius:24px;padding:26px 26px 30px;max-width:340px;display:grid;justify-items:center;gap:16px;animation:card .45s var(--pop) both}
+.card .peek{width:110px;margin-top:-86px}
+.card p{font-family:var(--hand);font-weight:700;font-size:1.65rem;line-height:1.2}
+@keyframes card{from{opacity:0;transform:translateY(30px) scale(.92)}}
+
+/* cake */
+.party{display:flex;align-items:flex-end;justify-content:center;width:min(560px,100%)}
+.party .side{width:27%;flex:none;margin:0 -5%;position:relative;z-index:2}
+.party .cake{width:58%;overflow:visible}
+.candle{cursor:pointer;outline:none}
+.candle:focus-visible .stick{stroke:var(--cocoa);stroke-width:3}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate;transition:opacity .2s}
+@keyframes flick{from{transform:scale(1,.92) rotate(-3deg)}to{transform:scale(.92,1.1) rotate(4deg)}}
+.smoke{opacity:0}
+.candle.out .flame{opacity:0;animation:none}
+.candle.out .smoke{animation:smoke 1.2s ease-out}
+@keyframes smoke{0%{opacity:.8;transform:none}100%{opacity:0;transform:translateY(-26px)}}
+
+/* envelope */
+#env{position:relative;width:min(330px,84vw);aspect-ratio:3/2;padding:0;perspective:900px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+#env>*{position:absolute;inset:0}
+#env .back{background:#c9563f;border-radius:14px}
+#env .sheet{inset:8% 6% 10%;background:var(--paper);border-radius:8px;transition:transform .7s var(--out) .35s}
+#env svg{width:100%;height:100%;display:block}
+#env .flap{height:62%;bottom:auto;transform-origin:50% 0;transition:transform .5s ease-in-out;z-index:2}
+#env.open{animation:none}
+#env.open .flap{transform:rotateX(180deg);z-index:0}
+#env.open .sheet{transform:translateY(-55%)}
+#env .front{z-index:1}
+.paper{background:var(--paper);border-radius:18px;padding:34px 26px;width:min(520px,100%);text-align:start;font-family:var(--hand);font-size:1.5rem;line-height:1.35;display:grid;gap:.75em}
+.paper p{animation:in .7s var(--out) both}
+
+/* final */
+#final{padding:72px 20px 0;gap:28px;justify-content:flex-start;overflow:hidden}
+.hero{width:min(210px,52vw)}
+.love{width:min(620px,100%);text-align:start;font-family:var(--hand);font-size:clamp(1.5rem,5.4vw,1.8rem);line-height:1.38;display:grid;gap:1em;margin-top:8px}
+.love>*{opacity:0;transform:translateY(22px);transition:opacity .8s var(--out),transform .8s var(--out)}
+.love>.seen{opacity:1;transform:none}
+.love .big{font-family:var(--ui);font-weight:800;font-size:clamp(2rem,8.5vw,3.1rem);line-height:1.08;color:var(--berry);margin:.25em 0;text-wrap:balance}
+.love .row{display:flex;align-items:center;gap:18px}
+.love .row .hug{width:112px;flex:none}
+.love .sign{font-weight:700}
+.crowd{display:flex;justify-content:center;align-items:flex-end;width:calc(100% + 40px);max-width:760px;margin-top:12px}
+.crowd .hug{width:27%;margin:0 -2.5% -4%}
+.crowd .hug:nth-child(even){width:21%}
+.bit{position:fixed;left:0;top:0;z-index:25;pointer-events:none}
+.bit svg{width:100%;height:100%;display:block}
+
+@media (min-width:800px){#player{width:150px;margin-left:-75px}.item{width:62px;height:62px;margin:-31px 0 0 -31px}}
+@media (prefers-reduced-motion:reduce){
+  .bear *,.dance,.shake,#env,.cloud,.flame{animation:none!important}
+  .cloud{left:20%}
+  .scene,.rise,.card,.paper p{animation-name:fade}
+  .love>*{transform:none}
+  @keyframes fade{from{opacity:0}}
+}
+</style>
+</head>
+<body>
+<button id="mute" aria-pressed="false" aria-label="Mute music">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#5b3423" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="#5b3423"/><path class="wave" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="slash" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+</button>
+
+<main>
+<section class="scene" id="gift" data-bg="--butter">
+  <button id="giftBtn" aria-label="Open the gift">
+    <span class="pop"><div id="giftBear"></div></span>
+    <span class="shake"><svg class="box" viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M26 92h148v88a12 12 0 0 1-12 12H38a12 12 0 0 1-12-12z" fill="#d6455d"/><path d="M86 92h28v100H86z" fill="#fff6e4"/>
+      <g class="giftlid"><rect x="16" y="66" width="168" height="34" rx="9" fill="#e4637a"/><path d="M86 66h28v34H86z" fill="#fff6e4"/>
+      <path d="M100 66C70 62 50 48 60 34s34 6 40 32zM100 66c30-4 50-18 40-32s-34 6-40 32z" fill="#fff6e4" stroke="#e9c99b" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="62" r="9" fill="#fff6e4" stroke="#e9c99b" stroke-width="3"/></g>
+    </svg></span>
+  </button>
+  <div aria-live="polite" style="display:grid;gap:10px;justify-items:center">
+    <h1 id="giftH" tabindex="-1">Hey Biba</h1>
+    <p class="sub" id="giftP">Someone left this for you. Tap it and see.</p>
+  </div>
+  <button class="btn" id="toGame" hidden>Play with him</button>
+</section>
+
+<section class="scene" id="game" data-bg="--sky" hidden>
+  <svg class="cloud" style="top:14%" viewBox="0 0 150 60" aria-hidden="true"><path d="M25 55a20 20 0 0 1 2-40 30 30 0 0 1 55-4 24 24 0 0 1 38 12 16 16 0 0 1 3 32z"/></svg>
+  <svg class="cloud" style="top:33%;animation-delay:-21s;width:105px" viewBox="0 0 150 60" aria-hidden="true"><path d="M25 55a20 20 0 0 1 2-40 30 30 0 0 1 55-4 24 24 0 0 1 38 12 16 16 0 0 1 3 32z"/></svg>
+  <svg class="hills" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80Q100 0 220 70T400 40V200H0z" fill="#b5d79a"/><path d="M0 130Q130 70 250 120T400 105V200H0z" fill="#93c178"/></svg>
+  <div class="hud"><span id="count">0 of 24</span><div class="track"><i id="bar"></i></div></div>
+  <p id="hint">Slide the teddy to catch the sweet things</p>
+  <div id="field"></div>
+  <div id="player"><div id="playerBear"></div></div>
+  <div id="note" role="dialog" aria-modal="true" aria-labelledby="noteT" hidden></div>
+</section>
+
+<section class="scene" id="cake" data-bg="--blush" hidden>
+  <div aria-live="polite" style="display:grid;gap:10px;justify-items:center">
+    <h2 id="cakeH" tabindex="-1">Make a wish, Biba</h2>
+    <p class="sub" id="cakeP">Tap each candle to blow it out.</p>
+  </div>
+  <div class="party"><div class="side dance" id="cb1"></div>
+    <svg class="cake" viewBox="0 0 300 300" role="group" aria-label="Birthday cake with five candles">
+      <ellipse cx="150" cy="280" rx="146" ry="15" fill="#fffdf7"/>
+      <path d="M30 190h240v72q0 16-16 16H46q-16 0-16-16z" fill="#8a5337"/>
+      <path d="M30 190q0-14 14-14h212q14 0 14 14v22q-15 20-30 0-15 26-30 0-15 18-30 0-15 26-30 0-15 18-30 0-15 26-30 0-15 18-30 0-15 26-30 0z" fill="#fff6e4"/>
+      <path d="M66 120h168v56H66z" fill="#e9808f"/>
+      <path d="M66 122q0-14 14-14h140q14 0 14 14v14q-14 18-28 0-14 22-28 0-14 16-28 0-14 22-28 0-14 16-28 0-14 22-28 0z" fill="#fff6e4"/>
+      <g fill="#d6455d"><circle cx="60" cy="246" r="7"/><circle cx="105" cy="252" r="7"/><circle cx="150" cy="246" r="7"/><circle cx="195" cy="252" r="7"/><circle cx="240" cy="246" r="7"/></g>
+      <g id="candles"></g>
+    </svg>
+  <div class="side dance b" id="cb2"></div></div>
+  <div style="min-height:60px"><button class="btn rise" id="toLetter" hidden>There's a letter for you</button></div>
+</section>
+
+<section class="scene" id="letter" data-bg="--sage" hidden>
+  <h2 id="letterH" tabindex="-1">You've got mail</h2>
+  <button id="env" aria-label="Open the letter">
+    <span class="back"></span><span class="sheet"></span>
+    <span class="flap"><svg viewBox="0 0 300 124" preserveAspectRatio="none" aria-hidden="true"><path d="M8 0h284q10 4 4 12L162 118q-12 9-24 0L4 12Q-2 4 8 0z" fill="#ec8a6d"/><path d="M150 116c-24-17-27-28-27-35a14 14 0 0 1 27-6 14 14 0 0 1 27 6c0 7-3 18-27 35z" fill="#fff6e4"/></svg></span>
+    <span class="front"><svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4L130 98 0 196zM300 4L170 98l130 98z" fill="#e2755a"/><path d="M4 192L136 96q14-10 28 0l132 96q-4 8-12 8H16q-8 0-12-8z" fill="#ea8266"/></svg></span>
+  </button>
+  <div class="paper" id="paper" hidden></div>
+  <button class="btn rise" id="toFinal" hidden>One last thing</button>
+</section>
+
+<section class="scene" id="final" data-bg="--cream" hidden>
+  <button class="hug hero" data-bear="heart" aria-label="Hug the teddy"></button>
+  <h2 id="finalH" tabindex="-1">Biba, this part is just about you</h2>
+  <div class="love" id="love"></div>
+  <p class="sub">Tap any teddy for a hug.</p>
+  <button class="btn" id="again">Open it all again</button>
+  <div class="crowd">
+    <button class="hug" data-bear="wave" data-fur="honey" aria-label="Hug the honey teddy"></button>
+    <button class="hug" data-bear="bow" data-fur="cream" aria-label="Hug the cream teddy"></button>
+    <button class="hug" data-bear="heart" data-fur="cocoa" aria-label="Hug the cocoa teddy"></button>
+    <button class="hug" data-bear="hat" data-fur="cream" aria-label="Hug the party teddy"></button>
+    <button class="hug" data-bear="wave" data-fur="honey" aria-label="Hug the waving teddy"></button>
+  </div>
+</section>
+</main>
+
+<script>
+/* ============ EDIT THE WORDS HERE ============ */
+const NOTES = [
+  "Your smile fixes bad days. It should honestly come with a warning.",
+  "This teddy asked who the cutest one is. We both said Biba.",
+  "The world got a lot softer the day you were born.",
+  "You caught everything! Now come on, there's cake."
+];
+const LETTER = [
+  "Dear Biba,",
+  "Happy birthday!",
+  "Today is about the day the world got you, and I think that deserves cake, music and an unreasonable number of teddy bears.",
+  "I hope this year is gentle with you. I hope it's full of laughing until you can't breathe, good news when you need it, and people who see how special you are.",
+  "Thank you for being you. You make it look easy."
+];
+/* { big } is a large line, { bear } puts a teddy next to the text */
+const FINAL = [
+  "I tried to write something short, but there is no short way to talk about you.",
+  "Let me start with the obvious: you are beautiful. Not the kind people notice once and forget. The kind that makes someone lose the end of their own sentence.",
+  { big: "You walk in, and the whole room gets prettier." },
+  "Your eyes say everything before you do. They light up when you're happy, and suddenly everyone near you is happy too, without really knowing why.",
+  { bear: "bow", fur: "cream", text: "And your smile! If I could keep one thing in my pocket for bad days, it would be that." },
+  "Then there's how cute you are, which is honestly unfair. The way you laugh. The little faces you make without noticing. You could be doing nothing at all and still be the most adorable person there.",
+  { big: "Teddy bears are cute. You're the reason they try so hard." },
+  "You're beautiful on the days you dress up, and just as beautiful on the days you're tired, with messy hair, sure that nobody should look at you. Especially on those days, actually.",
+  { bear: "heart", fur: "honey", text: "But the prettiest thing about you isn't something a mirror can show you. It's your heart, and how warm it feels to be around you." },
+  "So if you ever doubt it, even for a minute, come back here and read this again. It will still be true. It was true yesterday, it's true today, and it'll be true when we're old and you're still the cutest one in the room.",
+  "Stay soft. Stay silly. Stay exactly this lovely.",
+  { big: "Happy birthday, beautiful Biba." },
+  { sign: "From the one who gave you that name" }
+];
+/* ============================================= */
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HEART = 'M0 22C-24 5-26-5-26-11A13 13 0 0 1 0-16 13 13 0 0 1 26-11C26-5 24 5 0 22z';
+const FUR = { cocoa:['#a86b45','#8d5535','#f0cfa6'], honey:['#d99a52','#bd7f3c','#ffe6bd'], cream:['#f1dcc0','#dcc09c','#fffaf0'] };
+
+function bear(kind='wave', fur='cocoa'){
+  const [f,d,l] = FUR[fur];
+  const armL = `<ellipse cx="50" cy="150" rx="15" ry="28" transform="rotate(28 50 150)" fill="${d}"/>`;
+  const armR = `<ellipse cx="150" cy="150" rx="15" ry="28" transform="rotate(-28 150 150)" fill="${d}"/>`;
+  const up = `<g class="arm wave"><ellipse cx="163" cy="112" rx="15" ry="29" transform="rotate(35 163 112)" fill="${d}"/></g>`;
+  const hold = `<ellipse cx="62" cy="158" rx="14" ry="25" transform="rotate(-48 62 158)" fill="${d}"/><ellipse cx="138" cy="158" rx="14" ry="25" transform="rotate(48 138 158)" fill="${d}"/>`;
+  const bow = (x,y,s,c) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0C-12-16-30-18-30-8V8C-30 18-12 16 0 0zM0 0C12-16 30-18 30-8V8C30 18 12 16 0 0z" fill="${c}"/><circle r="7" fill="#a92c43"/></g>`;
+  let back='', front='', top='';
+  if(kind==='wave'){ back=armL+up; front=bow(100,121,.75,'#d6455d'); }
+  if(kind==='bow'){ back=armL+armR; top=bow(142,34,.8,'#d6455d'); }
+  if(kind==='hat'){ back=armL+up; top='<path d="M72 30L104-28 130 28Q100 16 72 30z" fill="#4f9fb5"/><circle cx="104" cy="-28" r="9" fill="#ffe3a3"/><circle cx="96" cy="8" r="4" fill="#ffe3a3"/><circle cx="112" cy="14" r="4" fill="#ffe3a3"/>'; }
+  if(kind==='heart'){ front=`<path d="${HEART}" transform="translate(100 156) scale(1.35)" fill="#d6455d"/>`+hold; }
+  if(kind==='basket'){ front='<path d="M38 150q62-50 124 0" fill="none" stroke="#b9772f" stroke-width="8"/><path d="M30 150h140l-16 52q-3 8-12 8H58q-9 0-12-8z" fill="#e0a450"/><path d="M36 168h128M42 187h116" stroke="#b9772f" stroke-width="5"/><rect x="24" y="142" width="152" height="15" rx="7.5" fill="#c98a3a"/>'
+      +`<circle cx="36" cy="150" r="14" fill="${d}"/><circle cx="164" cy="150" r="14" fill="${d}"/>`; }
+  return `<svg class="bear" viewBox="0 0 200 220" aria-hidden="true">${back}
+  <ellipse cx="100" cy="158" rx="54" ry="52" fill="${f}"/><ellipse cx="100" cy="164" rx="34" ry="35" fill="${l}"/>
+  <g><ellipse cx="62" cy="198" rx="25" ry="21" fill="${d}"/><ellipse cx="138" cy="198" rx="25" ry="21" fill="${d}"/><ellipse cx="60" cy="200" rx="13" ry="11" fill="${l}"/><ellipse cx="140" cy="200" rx="13" ry="11" fill="${l}"/></g>
+  <g class="head"><circle cx="54" cy="36" r="21" fill="${f}"/><circle cx="146" cy="36" r="21" fill="${f}"/><circle cx="54" cy="37" r="11" fill="#f3a9a8"/><circle cx="146" cy="37" r="11" fill="#f3a9a8"/>
+  <ellipse cx="100" cy="72" rx="62" ry="52" fill="${f}"/><ellipse cx="100" cy="90" rx="27" ry="20" fill="${l}"/>
+  <g class="lid"><circle cx="74" cy="70" r="7" fill="#3b2016"/><circle cx="126" cy="70" r="7" fill="#3b2016"/><circle cx="76.500" cy="67.500" r="2.400" fill="#fff"/><circle cx="128.500" cy="67.500" r="2.400" fill="#fff"/></g>
+  <ellipse cx="58" cy="88" rx="10" ry="7" fill="#f08f8f" opacity=".6"/><ellipse cx="142" cy="88" rx="10" ry="7" fill="#f08f8f" opacity=".6"/>
+  <path d="M91 80q9-5 18 0-1 9-9 10-8-1-9-10z" fill="#3b2016"/><path d="M100 90v5m-11-1q3 9 11 1 8 8 11-1" fill="none" stroke="#3b2016" stroke-width="3" stroke-linecap="round"/>${top}</g>${front}</svg>`;
+}
+const heartSvg = (c='#d6455d') => `<svg viewBox="-28 -28 56 56"><path d="${HEART}" fill="${c}"/></svg>`;
+const ITEMS = [
+  () => heartSvg(),
+  () => '<svg viewBox="0 0 60 60"><path d="M13 32h34l-5 23q-1 3-4 3H22q-3 0-4-3z" fill="#4f9fb5"/><path d="M23 34l2 22M37 34l-2 22M30 34v22" stroke="#fff6e4" stroke-width="2.500"/><path d="M10 34q-5-10 6-13 1-11 14-12 13 1 14 12 11 3 6 13z" fill="#f59aa5"/><circle cx="30" cy="8" r="6" fill="#d6455d"/></svg>',
+  () => `<svg viewBox="-30 -30 60 60">${[0,72,144,216,288].map(a=>`<ellipse cy="-15" rx="10" ry="13" fill="#fff" transform="rotate(${a})"/>`).join('')}<circle r="9" fill="#f5b83d"/></svg>`,
+  () => bear('bow','honey')
+];
+
+$('#giftBear').innerHTML = bear('wave');
+$('#playerBear').innerHTML = bear('basket');
+$('#cb1').innerHTML = bear('hat','honey'); $('#cb2').innerHTML = bear('bow','cream');
+
+/* ---------- music box ---------- */
+let ac, master, timer, muted=false, nextAt=0, step=0;
+const N={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99,A:880,Bb:932.33,g:392,C2:1046.5,c:261.63,f:349.23,gl:196,bl:246.94,al:220};
+const TUNE=[['g',.75,0],['g',.25,0],['A/',1,'c'],['g',1,0],['C',1,0],['B/',2,'gl'],['g',.75,0],['g',.25,0],['A/',1,'gl'],['g',1,0],['D',1,0],['C',2,'c'],['g',.75,0],['g',.25,0],['G',1,'c'],['E',1,0],['C',1,0],['B/',1,'f'],['A/',1,0],['F',.75,0],['F',.25,0],['E',1,'c'],['C',1,0],['D',1,'gl'],['C',2,'c'],[0,3,0]];
+const freq=n=>n==='A/'?440:n==='B/'?493.88:N[n];
+function ping(f,t,d,v){ const o=ac.createOscillator(),h=ac.createOscillator(),g=ac.createGain(),hg=ac.createGain();
+  o.type='sine';h.type='sine';o.frequency.value=f;h.frequency.value=f*3;hg.gain.value=.12;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);h.connect(hg).connect(g);g.connect(master);o.start(t);h.start(t);o.stop(t+d);h.stop(t+d); }
+function schedule(){ while(nextAt<ac.currentTime+.4){ const [n,b,low]=TUNE[step],beat=.56;
+  if(n)ping(freq(n),nextAt,1.6,.2); if(low)ping(N[low],nextAt,2,.13);
+  nextAt+=b*beat; step=(step+1)%TUNE.length; } }
+function startMusic(){ if(ac)return; const A=window.AudioContext||window.webkitAudioContext; if(!A)return;
+  ac=new A(); master=ac.createGain(); master.gain.value=muted?0:.7; master.connect(ac.destination);
+  nextAt=ac.currentTime+.9; timer=setInterval(schedule,120); }
+const chime=(...f)=>ac&&f.forEach((x,i)=>ping(x,ac.currentTime+i*.08,.6,.16));
+$('#mute').onclick=e=>{ muted=!muted; const b=e.currentTarget; b.setAttribute('aria-pressed',muted); if(master)master.gain.setTargetAtTime(muted?0:.7,ac.currentTime,.05); };
+document.addEventListener('visibilitychange',()=>{ if(!ac)return;
+  if(document.hidden){clearInterval(timer);ac.suspend();} else {ac.resume();clearInterval(timer);timer=setInterval(schedule,120);} });
+
+/* ---------- little effects ---------- */
+function bit(x,y,size,html,frames,ms){ const e=document.createElement('div'); e.className='bit'; e.style.width=e.style.height=size+'px'; e.innerHTML=html; document.body.append(e);
+  e.animate(frames(x-size/2,y-size/2),{duration:ms,easing:'cubic-bezier(.2,.7,.4,1)',fill:'both'}).onfinish=()=>e.remove(); }
+function hearts(x,y,n=9){ if(calm)n=1; for(let i=0;i<n;i++){ const a=-Math.PI/2+(Math.random()-.5)*2.4,r=60+Math.random()*90,c=['#d6455d','#f08f9c','#ec8a6d'][i%3];
+  bit(x,y,16+Math.random()*18,heartSvg(c),(X,Y)=>[{transform:`translate(${X}px,${Y}px) scale(.3)`,opacity:1},{transform:`translate(${X+Math.cos(a)*r}px,${Y+Math.sin(a)*r}px) scale(1)`,opacity:1,offset:.6},{transform:`translate(${X+Math.cos(a)*r}px,${Y+Math.sin(a)*r-40}px) scale(.8)`,opacity:0}],1000+Math.random()*500); } }
+function confetti(){ if(calm)return; const cs=['#d6455d','#ffe3a3','#4f9fb5','#93c178','#fff'];
+  for(let i=0;i<80;i++){ const s=8+Math.random()*8,dx=(Math.random()-.5)*160;
+    bit(Math.random()*innerWidth,-20,s,`<div style="height:100%;border-radius:${i%2?'50%':'2px'};background:${cs[i%5]}"></div>`,(X,Y)=>[{transform:`translate(${X}px,${Y}px)`},{transform:`translate(${X+dx}px,${innerHeight+40}px) rotate(${Math.random()*900}deg)`}],2200+Math.random()*2200); } }
+const centre=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+
+/* ---------- scenes ---------- */
+function show(id){ $$('.scene').forEach(s=>s.hidden=s.id!==id); const s=$('#'+id), bg=getComputedStyle(document.documentElement).getPropertyValue(s.dataset.bg).trim();
+  document.body.style.backgroundColor=bg; $('meta[name=theme-color]').content=bg; scrollTo(0,0);
+  const h=s.querySelector('[tabindex="-1"]'); if(h)h.focus({preventScroll:true}); }
+
+$('#giftBtn').onclick=e=>{ const b=e.currentTarget; if(b.classList.contains('open'))return hearts(...centre(b)); startMusic(); b.classList.add('open'); b.setAttribute('aria-label','Hug the teddy');
+  setTimeout(()=>hearts(...centre(b),14),300); chime(523,659,784);
+  $('#giftH').textContent='Happy birthday, Biba!'; $('#giftP').textContent='This teddy came all the way to celebrate you.'; const g=$('#toGame'); g.hidden=false; g.classList.add('rise'); };
+$('#toGame').onclick=()=>{ show('game'); startGame(); };
+
+/* ---------- game ---------- */
+const GOAL=24; let run=false,score=0,items=[],px=0,tx=0,last=0,spawn=0,key=0,raf;
+const field=$('#field'),player=$('#player'),note=$('#note'),game=$('#game');
+function startGame(){ score=0; items.forEach(i=>i.el.remove()); items=[]; px=tx=game.clientWidth/2; spawn=.3; key=0; note.hidden=true; $('#hint').style.opacity=1; hud(); resume(); }
+function resume(){ cancelAnimationFrame(raf); run=true; last=performance.now(); raf=requestAnimationFrame(tick); }
+function hud(){ $('#count').textContent=`${score} of ${GOAL}`; $('#bar').style.transform=`scaleX(${score/GOAL})`; }
+function tick(t){ if(!run)return; const dt=Math.min(.04,(t-last)/1000); last=t; const W=game.clientWidth,H=game.clientHeight;
+  tx=Math.max(55,Math.min(W-55,tx+key*dt*620)); px+=(tx-px)*(1-Math.exp(-dt*16));
+  player.style.transform=`translateX(${px}px) rotate(${Math.max(-10,Math.min(10,(tx-px)*.12))}deg)`;
+  if((spawn-=dt)<=0){ spawn=.7+Math.random()*.3; const el=document.createElement('div'); el.className='item'; el.innerHTML=ITEMS[Math.random()*ITEMS.length|0](); field.append(el);
+    const reach=Math.min(W/2-40,300); items.push({el,x:W/2+(Math.random()*2-1)*reach,y:-40,v:H*(.27+Math.random()*.1),s:Math.random()*6}); }
+  const mouth=H-22-player.offsetHeight*.36;
+  items=items.filter(i=>{ i.y+=i.v*dt; i.s+=dt*2; const x=i.x+Math.sin(i.s)*14; i.el.style.transform=`translate(${x}px,${i.y}px) rotate(${Math.sin(i.s)*12}deg)`;
+    if(run&&i.y>mouth-30&&i.y<mouth+34&&Math.abs(x-px)<player.offsetWidth*.55){ i.el.remove(); caught(x,mouth); return false; }
+    if(i.y>H+50){ i.el.remove(); return false; } return true; });
+  if(run)raf=requestAnimationFrame(tick); }
+function caught(x,y){ score++; hud(); $('#hint').style.opacity=0; chime(659+score*18,880+score*18); const r=game.getBoundingClientRect(); hearts(r.left+x,r.top+y,3);
+  player.classList.remove('yum'); void player.offsetWidth; player.classList.add('yum');
+  if(score%(GOAL/4)===0)openNote(score/(GOAL/4)-1); }
+function openNote(i){ run=false; key=0; const end=score>=GOAL; if(end)confetti();
+  note.innerHTML=`<div class="card"><div class="peek">${bear(['wave','heart','bow','hat'][i],['honey','cocoa','cream','honey'][i])}</div><p id="noteT"></p><button class="btn">${end?'Bring the cake':'Keep catching'}</button></div>`;
+  $('#noteT').textContent=NOTES[i]; note.hidden=false; const b=note.querySelector('button'); b.focus({preventScroll:true});
+  b.onclick=()=>{ note.hidden=true; if(end){ show('cake'); setCandles(); } else resume(); }; }
+const aim=e=>{ if(run)tx=e.clientX-game.getBoundingClientRect().left; };
+game.addEventListener('pointerdown',aim); game.addEventListener('pointermove',aim);
+addEventListener('keydown',e=>{ if(run&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){ key=e.key==='ArrowLeft'?-1:1; e.preventDefault(); } });
+addEventListener('keyup',e=>{ if(e.key.startsWith('Arrow'))key=0; });
+
+/* ---------- cake ---------- */
+function setCandles(){ $('#cakeH').textContent='Make a wish, Biba'; $('#cakeP').textContent='Tap each candle to blow it out.'; $('#toLetter').hidden=true;
+  $('#candles').innerHTML=[86,118,150,182,214].map((x,i)=>`<g class="candle" tabindex="0" role="button" aria-label="Candle ${i+1}"><rect x="${x-16}" y="20" width="32" height="94" fill="transparent"/><rect class="stick" x="${x-5}" y="68" width="10" height="44" rx="3" fill="${['#4f9fb5','#f5b83d','#d6455d','#f5b83d','#4f9fb5'][i]}"/><path d="M${x} 68v-7" stroke="#5b3423" stroke-width="2.500"/><path class="flame" d="M${x} 32q13 17 8 25-8 9-16 0-5-8 8-25z" fill="#f78c2d"/><path class="smoke" d="M${x} 58q-6-6 0-12t0-12" fill="none" stroke="#8d6d60" stroke-width="3" stroke-linecap="round"/></g>`).join('');
+  $$('.candle').forEach(c=>{ const blow=()=>{ if(c.classList.contains('out'))return; c.classList.add('out'); c.setAttribute('aria-label','Candle, blown out'); chime(988);
+      if(!$('.candle:not(.out)')){ $('#cakeH').textContent='Wish sent!'; $('#cakeP').textContent="The teddies promised to keep it secret."; confetti(); chime(523,659,784,1046); $('#toLetter').hidden=false; } };
+    c.onclick=blow; c.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); blow(); } }; }); }
+$('#toLetter').onclick=()=>{ $('#env').hidden=false; $('#env').classList.remove('open'); $('#paper').hidden=true; $('#toFinal').hidden=true; $('#letterH').textContent="You've got mail"; show('letter'); };
+
+/* ---------- letter ---------- */
+$('#env').onclick=e=>{ const b=e.currentTarget; if(b.classList.contains('open'))return; b.classList.add('open'); chime(659,784,988);
+  setTimeout(()=>{ b.hidden=true; $('#letterH').textContent='For you'; const p=$('#paper'); p.replaceChildren(...LETTER.map((t,i)=>{ const q=document.createElement('p'); q.textContent=t; q.style.animationDelay=i*.55+'s'; return q; })); p.hidden=false;
+    const f=$('#toFinal'); f.style.animationDelay=LETTER.length*.55+'s'; f.hidden=false; $('#letterH').focus({preventScroll:true}); },1150); };
+$('#toFinal').onclick=()=>{ $$('.love>*').forEach(e=>e.classList.remove('seen')); show('final'); $$('.love>*').forEach(e=>io.observe(e)); };
+
+/* ---------- final ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } }),{threshold:.15});
+$('#love').replaceChildren(...FINAL.map(x=>{ const p=document.createElement(x.bear?'div':'p');
+  if(typeof x==='string')p.textContent=x; else if(x.big){p.className='big';p.textContent=x.big;} else if(x.sign){p.className='sign';p.textContent=x.sign;}
+  else { p.className='row'; const b=document.createElement('button'); b.className='hug'; b.dataset.bear=x.bear; b.dataset.fur=x.fur; b.setAttribute('aria-label','Hug the teddy'); const t=document.createElement('p'); t.textContent=x.text; p.append(b,t); } return p; }));
+$$('.hug').forEach(b=>{ b.innerHTML=bear(b.dataset.bear,b.dataset.fur||'cocoa'); b.onclick=()=>{ hearts(...centre(b),12); chime(784,988); }; });
+$('#again').onclick=()=>{ const b=$('#giftBtn'); b.classList.remove('open'); b.setAttribute('aria-label','Open the gift'); $('#giftH').textContent='Hey Biba'; $('#giftP').textContent='Someone left this for you. Tap it and see.'; $('#toGame').hidden=true; show('gift'); };
+document.body.style.backgroundColor='#ffe3a3';
+</script>
+</body>
+</html>
